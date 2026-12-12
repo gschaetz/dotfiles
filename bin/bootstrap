@@ -53,6 +53,26 @@ function link_all() {
   done
 }
 
+# Mirror $DOTFILES/config/<app>/<file> into ~/.config/<app>/<file>
+function config_all() {
+  local op="$1"; shift
+  local file dest
+  for file in $DOTFILES/config/*/*; do
+    [[ -f "$file" ]] || continue
+    dest="$HOME/.config/$(basename "$(dirname "$file")")/$(basename "$file")"
+    mkdir -p "$(dirname "$dest")"
+    [[ "$(readlink "$dest")" == "$file" ]] && continue
+    backupIfNeeded "$dest"
+    if [[ "$op" = "link" ]]; then
+      l_good "Linking $file to $dest"
+      ln -s "$file" "$dest"
+    else
+      l_good "Copying $file to $dest"
+      cp "$file" "$dest"
+    fi
+  done
+}
+
 function install() {
   local op="$1"; shift
 
@@ -72,8 +92,10 @@ function install() {
 
   if [[ "$op" = "copy" ]]; then
     copy_all
+    config_all copy
   elif [[ "$op" = "link" ]]; then
     link_all
+    config_all link
   else
     l_ln "no operation selected"
     l_ln "tell me to 'copy' or 'link' files"
