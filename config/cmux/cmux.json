@@ -17,6 +17,10 @@
   },
   "diffViewer": {
     "defaultLayout": "split"
+  },
+  "sidebar": {
+    "showAgentUsage": true,
+    "showAgentActivity": true
   }
 
   // This file uses JSON with comments (JSONC).
