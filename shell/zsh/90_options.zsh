@@ -13,6 +13,7 @@ setopt extended_glob # adds ~/^/# to file glob patterns - this can get crazy
 setopt numeric_glob_sort # sort filenames numerically where it makes sense
 # input/output
 setopt no_clobber # don't overwrite file automatically
+setopt append_create # allow >> to create a missing file under no_clobber (cmux history needs it)
 setopt correct # correct commands
 setopt correct_all # correct parameters
 setopt no_ignore_eof # allow me to end shell with ^D
