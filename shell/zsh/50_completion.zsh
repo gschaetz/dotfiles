@@ -1,5 +1,4 @@
 # completion options
-setopt auto_name_dirs # creates named dirs automatically. TMP=/tmp, will show ~TMP anywhere /tmp would have shown
 setopt complete_in_word # starting completion doesn't move cursor. complete from both ends
 setopt always_to_end # Move cursor to the end of a completed word.
 
